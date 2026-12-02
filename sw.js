@@ -1,6 +1,6 @@
 // TSA past paper page service worker: offline shell for the page itself.
 // Cross-origin HKEAA PDFs are always fetched from the network (never cached).
-var CACHE = 'tsa-pastpaper-v1';
+var CACHE = 'tsa-pastpaper-v2';
 var SHELL = [
   './',
   './index.html',
