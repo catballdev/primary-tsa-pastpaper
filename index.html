@@ -760,11 +760,13 @@ footer p{margin:4px 0;}
       <p>TSA 為低風險評估，旨在促進學習，幫助學校與家長了解同學的基本能力，不宜過度操練。實際評估安排以學校通知為準。</p>
       <p>本頁只整理評估安排與練習方法，不載錄任何歷屆試題題目原文。</p>
     </div>
-    <p style="margin-top:14px;">小學中英數 TSA 歷屆試題溫習頁 · 小三及小六<br />頁面版本：2026-12-02 B 版（年級過濾＋摺疊下載＋PWA）</p>
+    <p style="margin-top:14px;">小學中英數 TSA 歷屆試題溫習頁 · 小三及小六<br />頁面版本：2026-12-02 C 版（年級過濾＋摺疊下載＋PWA＋強制更新掣）</p>
   </footer>
   <section class="card" id="install" aria-labelledby="install-h">
     <h2 id="install-h"><span class="h2-ico">📱</span>加到 iPhone 主畫面（App 模式）</h2>
     <p>用 iPhone 的 <strong>Safari</strong> 開啟本頁，點下方中間的「分享」掣，選「加入主畫面」，之後就可以好似 App 咁一㩒即開，全螢幕使用，頁面本身仲支援離線開啟（試卷 PDF 仍需上網下載）。</p>
+    <p>如果頁面睇落仲係舊版（例如年級掣未識過濾內容），㩒下面個掣會清走舊快取並即刻載入最新版：</p>
+    <button class="check-reset" id="forceUpdate" type="button">強制更新到最新版</button>
   </section>
 </main>
 
@@ -911,9 +913,33 @@ footer p{margin:4px 0;}
 // PWA: register the service worker (offline page shell)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    navigator.serviceWorker.register('sw.js?v=2').catch(function(){});
   });
 }
+// Force update: clear service worker + caches, then reload bypassing the CDN cache
+(function(){
+  var btn = document.getElementById('forceUpdate');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    btn.textContent = '更新中…';
+    var jobs = [];
+    if ('serviceWorker' in navigator) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+        return Promise.all(regs.map(function(r){ return r.unregister(); }));
+      }).catch(function(){}));
+    }
+    if (window.caches) {
+      jobs.push(caches.keys().then(function(keys){
+        return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+      }).catch(function(){}));
+    }
+    Promise.all(jobs).then(function(){
+      var url = window.location.pathname + '?v=' + Date.now() + window.location.hash;
+      window.location.replace(url);
+    });
+  });
+})();
+
 // Hide the install hint when already running as an installed app
 (function(){
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
