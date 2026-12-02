@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>小學中英數 TSA 歷屆試題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF6;
+  --ink:#3E3A39;
+  --coral:#F2A497;
+  --coral-soft:#FDE8E3;
+  --yellow:#F6D27A;
+  --yellow-soft:#FFF3D6;
+  --blue:#A8D3E6;
+  --blue-soft:#E6F3F9;
+  --green:#B9DAA5;
+  --green-soft:#EFF7E6;
+  --white:#FFFFFF;
+  --muted:#6B6563;
+  --radius:24px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:84px;}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image: radial-gradient(#EFE6D8 1.1px, transparent 1.1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Noto Sans TC","Zen Maru Gothic",system-ui,sans-serif;
+  line-height:1.7;
+}
+a{color:var(--ink);}
+button, a.btn, .year-chip, .nav-link, label.check-item{ -webkit-tap-highlight-color: transparent; }
+button, [role="button"], select, summary, input:not([type="checkbox"]){min-height:2rem;}
+
+.topnav{
+  position:fixed; inset:0 0 auto 0; z-index:50;
+  background:var(--paper);
+  border-bottom:3px solid var(--ink);
+}
+.topnav-inner{
+  max-width:980px; margin:0 auto; padding:10px 14px;
+  display:flex; align-items:center; gap:8px;
+}
+.brand{
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:15px;
+  background:var(--yellow); border:3px solid var(--ink); border-radius:999px;
+  padding:6px 14px; line-height:1; min-height:40px; white-space:nowrap;
+}
+.nav-links{display:flex; gap:6px; margin-left:auto; flex-wrap:nowrap;}
+.nav-link{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-height:40px; padding:8px 13px; border-radius:999px;
+  border:3px solid var(--ink); background:var(--white);
+  font-weight:700; font-size:14px; text-decoration:none; line-height:1;
+}
+.nav-link.c{background:var(--coral-soft);} .nav-link.e{background:var(--blue-soft);}
+.nav-link.m{background:var(--green-soft);} .nav-link.l{background:var(--yellow-soft);}
+.nav-link.s{background:var(--yellow);}
+.nav-link:active{transform:translateY(2px);}
+
+main{max-width:980px; margin:0 auto; padding:96px 16px 40px;}
+
+.hero{ text-align:center; padding:10px 4px 6px; }
+.hero-illust{ display:flex; justify-content:center; align-items:flex-end; gap:10px; margin-bottom:6px; flex-wrap:wrap;}
+.float{ animation:floaty 3.6s ease-in-out infinite; }
+.float.d1{animation-delay:.4s;} .float.d2{animation-delay:.9s;} .float.d3{animation-delay:1.3s;}
+@keyframes floaty{ 0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-7px) rotate(1deg);} }
+.hero h1{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  font-size:clamp(30px,7vw,50px); line-height:1.25; margin:10px 0 6px; letter-spacing:.02em;
+}
+.hero h1 .hl-c{color:#D96A57;} .hero h1 .hl-e{color:#3E7FA6;} .hero h1 .hl-m{color:#5E8F3E;}
+.hero-sub{ font-size:clamp(15px,3.6vw,19px); font-weight:700; color:var(--muted); margin:0 0 18px; }
+.countdown{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  flex-direction:column; gap:2px;
+  width:fit-content; max-width:100%; margin:0 auto;
+  background:var(--yellow); border:3px solid var(--ink); border-radius:999px;
+  padding:14px 30px 16px; box-shadow:4px 4px 0 var(--ink); line-height:1.35;
+}
+.countdown .cd-label{ font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center;}
+.countdown .cd-num{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:30px; display:flex; align-items:center; justify-content:center; text-align:center;}
+.countdown .cd-num b{font-size:40px; margin:0 4px;}
+.hero-note{ margin:16px auto 0; max-width:620px; font-size:14.5px; color:var(--muted); text-align:left;}
+.hero-note strong{color:var(--ink);}
+
+.card{
+  background:var(--white); border:3px solid var(--ink); border-radius:var(--radius);
+  box-shadow:5px 5px 0 var(--ink); padding:20px 18px; margin-top:26px;
+}
+.sec-head{ display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap;}
+.sec-badge{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:13px; line-height:1;
+  border:3px solid var(--ink); border-radius:999px; padding:7px 14px; min-height:36px;
+}
+.sec-head h2{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:clamp(21px,5vw,27px); margin:0; line-height:1.3;}
+.sec-desc{ font-size:14.5px; color:var(--muted); margin:4px 0 14px; }
+
+.tt-list{ display:grid; gap:12px; }
+.tt-row{
+  display:flex; gap:12px; align-items:stretch;
+  border:3px solid var(--ink); border-radius:18px; padding:12px 14px; background:var(--paper);
+}
+.tt-date{
+  display:flex; align-items:center; justify-content:center; text-align:center; flex-direction:column;
+  flex:0 0 92px; border-radius:14px; border:3px solid var(--ink); line-height:1.3; padding:8px 4px;
+}
+.tt-date .d1{font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:17px; display:flex; align-items:center; justify-content:center; text-align:center;}
+.tt-date .d2{font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center;}
+.tt-body{ flex:1; min-width:0; }
+.tt-body h3{ margin:0 0 4px; font-size:16.5px; font-weight:900;}
+.tt-body p{ margin:2px 0; font-size:14.5px;}
+.tt-body .paper-line{ display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;}
+.time-pill{
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  font-weight:700; font-size:12.5px; line-height:1; border:2.5px solid var(--ink);
+  border-radius:999px; padding:5px 10px; min-height:28px; background:var(--white); white-space:nowrap;
+}
+.note-row{ background:var(--yellow-soft); }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  gap:6px; min-height:44px; padding:10px 18px; border:3px solid var(--ink); border-radius:999px;
+  background:var(--ink); color:#fff; font-weight:700; font-size:14.5px; text-decoration:none; line-height:1.2;
+}
+.btn.light{ background:var(--white); color:var(--ink); }
+.btn:active{ transform:translateY(2px); }
+.link-row{ margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+
+/* grade switcher */
+.grade-wrap{ margin-top:26px; }
+.grade-label{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  width:fit-content; margin:0 auto 10px; font-weight:900; font-size:13px; line-height:1;
+  border:3px solid var(--ink); border-radius:999px; padding:7px 14px; min-height:36px; background:var(--yellow);
+}
+.grade-switcher{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.grade-btn{
+  display:flex; align-items:center; justify-content:center; text-align:center; flex-direction:column; gap:2px;
+  min-height:68px; padding:10px 8px; border:3px solid var(--ink); border-radius:20px;
+  font-family:inherit; cursor:pointer; background:var(--white); color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.grade-btn .gb-name{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:19px; line-height:1.2; display:flex; align-items:center; justify-content:center; text-align:center;}
+.grade-btn .gb-en{ font-size:11.5px; font-weight:700; letter-spacing:.06em; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1;}
+.grade-btn[aria-selected="true"]{ background:var(--yellow-soft); box-shadow:5px 5px 0 var(--ink); transform:translateY(-2px); outline:3px solid var(--ink); outline-offset:2px;}
+.grade-btn:active{transform:translateY(2px);}
+.grade-hint{ text-align:center; font-size:13.5px; color:var(--muted); margin:10px 0 0; }
+
+/* subject switcher */
+.switcher{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
+.subj-btn{
+  display:flex; align-items:center; justify-content:center; text-align:center; flex-direction:column; gap:3px;
+  min-height:74px; padding:12px 8px; border:3px solid var(--ink); border-radius:20px;
+  font-family:inherit; cursor:pointer; background:var(--white); color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.subj-btn .sb-name{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:18px; line-height:1.2; display:flex; align-items:center; justify-content:center; text-align:center;}
+.subj-btn .sb-en{ font-size:11.5px; font-weight:700; letter-spacing:.06em; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1;}
+.subj-btn[data-subj="chi"]{background:var(--coral-soft);} .subj-btn[data-subj="eng"]{background:var(--blue-soft);} .subj-btn[data-subj="math"]{background:var(--green-soft);}
+.subj-btn[aria-selected="true"]{ box-shadow:5px 5px 0 var(--ink); transform:translateY(-2px); outline:3px solid var(--ink); outline-offset:2px;}
+.subj-btn:active{transform:translateY(2px);}
+
+.panel{ display:none; }
+.panel.active{ display:block; animation:pop .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop{ 0%{transform:scale(.96) translateY(10px); opacity:0;} 60%{transform:scale(1.015) translateY(-2px); opacity:1;} 100%{transform:scale(1) translateY(0);} }
+.panel-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:4px;}
+.panel-head h2{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:clamp(22px,5.4vw,29px); margin:0;}
+.panel-tag{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:12.5px; font-weight:700; line-height:1; border:3px solid var(--ink); border-radius:999px;
+  padding:7px 13px; min-height:34px; background:var(--paper);
+}
+.sub-title{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  width:fit-content; font-weight:900; font-size:14px; line-height:1;
+  border:3px solid var(--ink); border-radius:999px; padding:8px 16px; min-height:38px; margin:20px 0 12px;
+}
+table.weights{ width:100%; border-collapse:separate; border-spacing:0; border:3px solid var(--ink); border-radius:16px; overflow:hidden; font-size:14.5px;}
+table.weights th, table.weights td{ padding:11px 12px; border-bottom:2px solid #E7DFD2; text-align:left; vertical-align:middle;}
+table.weights tr:last-child td{border-bottom:none;}
+table.weights thead th{ font-weight:900; background:var(--paper); border-bottom:3px solid var(--ink);}
+table.weights td.t, table.weights th.t{ text-align:center; white-space:nowrap; }
+table.weights td.c, table.weights th.c{ text-align:center; }
+
+.grade-cols{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px;}
+.grade-box{
+  border:3px solid var(--ink); border-radius:18px; padding:14px; background:var(--paper);
+}
+.grade-box h3{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  margin:0 0 8px; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:16px; line-height:1.2;
+  border:3px solid var(--ink); border-radius:999px; padding:8px 10px; min-height:38px;
+}
+.grade-box p, .grade-box li{ font-size:14.5px; }
+.grade-box ul{ margin:6px 0 0; padding-left:20px; }
+.grade-box.is-selected{ outline:3px solid var(--ink); outline-offset:2px; box-shadow:4px 4px 0 var(--ink); background:var(--white); }
+.strand-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.strand{
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  font-weight:700; font-size:13px; line-height:1; border:2.5px solid var(--ink); border-radius:999px;
+  padding:6px 11px; min-height:30px; background:var(--white);
+}
+
+.years{ display:flex; flex-wrap:wrap; gap:8px; }
+.year-chip{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  min-width:64px; min-height:44px; padding:9px 12px;
+  border:3px solid var(--ink); border-radius:14px; background:var(--white);
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:15px; line-height:1;
+  text-decoration:none; box-shadow:2px 2px 0 var(--ink);
+}
+.year-chip:active{ transform:translateY(2px); box-shadow:none; }
+.years-note{ font-size:14px; color:#4A4442; margin:12px 0 0; }
+.tips{ margin:0; padding:0; list-style:none; display:grid; gap:10px; }
+.tips li{
+  display:flex; gap:10px; align-items:flex-start;
+  border:3px solid var(--ink); border-radius:16px; padding:12px 14px; background:var(--paper); font-size:14.5px;
+}
+.tip-num{
+  display:flex; align-items:center; justify-content:center; text-align:center; flex:0 0 auto;
+  width:30px; height:30px; border-radius:50%; border:3px solid var(--ink);
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:14px; line-height:1; margin-top:1px;
+}
+
+.comp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.comp-box{ border:3px solid var(--ink); border-radius:18px; padding:14px; background:var(--paper); font-size:14.5px; }
+.comp-box h3{ display:flex; align-items:center; justify-content:center; text-align:center; margin:0 0 8px; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:16px; line-height:1.2; border:3px solid var(--ink); border-radius:999px; padding:8px 10px; min-height:38px; }
+.comp-box ul{ margin:6px 0 0; padding-left:20px; }
+.comp-box p{ margin:6px 0 0; }
+.alert-box{ border:3px solid var(--ink); border-radius:18px; padding:14px 16px; background:var(--yellow-soft); font-size:14.5px; margin-top:12px; }
+.alert-box strong{ font-weight:900; }
+.order-steps{ margin:12px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+.order-steps li{ display:flex; gap:10px; align-items:flex-start; border:3px solid var(--ink); border-radius:16px; padding:12px 14px; background:var(--paper); font-size:14.5px; }
+.source-note{ font-size:13.5px; color:var(--muted); margin:14px 0 0; }
+@media (max-width:700px){ .comp-grid{grid-template-columns:1fr;} }
+
+.progress-line{ font-size:14px; font-weight:700; color:var(--muted); margin:2px 0 12px;}
+.progress-line b{ color:var(--ink); font-size:17px;}
+.check-list{ display:grid; gap:10px; }
+.check-item{
+  display:flex; align-items:center; gap:12px; cursor:pointer;
+  border:3px solid var(--ink); border-radius:16px; padding:14px 16px; background:var(--paper);
+  font-size:15px; font-weight:500; min-height:56px;
+}
+.check-item input[type="checkbox"]{ width:26px; height:26px; flex:0 0 auto; accent-color:var(--ink); cursor:pointer; margin:0;}
+.check-item.done{ background:var(--yellow-soft); }
+.check-item.done .check-text{ text-decoration:line-through; text-decoration-thickness:2px; color:var(--muted); }
+.check-reset{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  margin-top:14px; min-height:44px; padding:10px 18px; border:3px solid var(--ink); border-radius:999px;
+  background:var(--white); font-family:inherit; font-weight:700; font-size:14px; cursor:pointer; line-height:1;
+}
+.check-reset:active{transform:translateY(2px);}
+
+footer{ margin-top:34px; text-align:center; font-size:13.5px; color:var(--muted); padding:0 8px 10px;}
+footer .foot-card{
+  background:var(--white); border:3px solid var(--ink); border-radius:var(--radius);
+  box-shadow:4px 4px 0 var(--ink); padding:16px 18px; text-align:left;
+}
+footer p{margin:4px 0;}
+
+@media (max-width:560px){
+  .brand{display:none;}
+  .nav-links{margin:0 auto; width:100%; justify-content:space-between;}
+  .nav-link{flex:1; padding:8px 2px; font-size:12.5px;}
+  main{padding-top:88px;}
+  .tt-row{flex-direction:column;}
+  .tt-date{flex:none; flex-direction:row; gap:8px; padding:8px 10px;}
+  .switcher{grid-template-columns:repeat(3,1fr); gap:8px;}
+  .subj-btn .sb-name{font-size:16px;}
+  .grade-cols{grid-template-columns:1fr;}
+  table.weights{font-size:13.5px;}
+  table.weights th, table.weights td{padding:9px 8px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .float{animation:none;}
+  .panel.active{animation:none;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="主選單">
+  <div class="topnav-inner">
+    <span class="brand">小學溫習手帳</span>
+    <div class="nav-links">
+      <a class="nav-link c" href="#chi">中文</a>
+      <a class="nav-link e" href="#eng">英文</a>
+      <a class="nav-link m" href="#math">數學</a>
+      <a class="nav-link s" href="#sspa">呈分試</a>
+      <a class="nav-link l" href="#checklist">操卷清單</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-illust" aria-hidden="true">
+      <svg class="float d1" width="52" height="52" viewBox="0 0 64 64"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 50 L18 36 L44 10 L54 20 L28 46 Z" fill="#F6D27A"/><path d="M44 10 L50 4 L60 14 L54 20" fill="#F2A497"/><path d="M14 50 L20 48 L16 44 Z" fill="#FFFCF6"/></g></svg>
+      <svg class="float" width="150" height="104" viewBox="0 0 160 110"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 100 V55 L80 22 L140 55 V100 Z" fill="#FFFCF6"/>
+        <path d="M12 56 L80 18 L148 56" fill="none"/>
+        <rect x="66" y="6" width="28" height="26" rx="6" fill="#F6D27A"/>
+        <circle cx="80" cy="19" r="8" fill="#fff"/><path d="M80 14 V19 L84 22" fill="none"/>
+        <rect x="34" y="64" width="18" height="18" rx="4" fill="#A8D3E6"/>
+        <rect x="108" y="64" width="18" height="18" rx="4" fill="#A8D3E6"/>
+        <path d="M68 100 V78 a12 12 0 0 1 24 0 V100" fill="#F2A497"/>
+        <path d="M6 100 H154" />
+      </g></svg>
+      <svg class="float d2" width="58" height="52" viewBox="0 0 64 56"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="8" y="34" width="48" height="14" rx="4" fill="#B9DAA5"/>
+        <rect x="12" y="20" width="42" height="14" rx="4" fill="#A8D3E6"/>
+        <rect x="16" y="6" width="36" height="14" rx="4" fill="#F2A497"/>
+      </g></svg>
+      <svg class="float d3" width="46" height="56" viewBox="0 0 48 60"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="6" y="4" width="36" height="52" rx="8" fill="#FFFCF6"/>
+        <rect x="12" y="10" width="24" height="11" rx="3" fill="#F6D27A"/>
+        <circle cx="15" cy="30" r="3" fill="#F2A497"/><circle cx="24" cy="30" r="3" fill="#A8D3E6"/><circle cx="33" cy="30" r="3" fill="#B9DAA5"/>
+        <circle cx="15" cy="41" r="3" fill="#A8D3E6"/><circle cx="24" cy="41" r="3" fill="#B9DAA5"/><circle cx="33" cy="41" r="3" fill="#F2A497"/>
+      </g></svg>
+    </div>
+
+    <h1>小學 <span class="hl-c">中</span><span class="hl-e">英</span><span class="hl-m">數</span> TSA 歷屆試題</h1>
+    <p class="hero-sub">全港性系統評估（TSA）· 小三及小六</p>
+
+    <div class="countdown" role="status" aria-live="polite">
+      <span class="cd-label">距離小三及小六筆試首日（2027 年 6 月 14 日）</span>
+      <span class="cd-num">尚餘 <b id="cdDays">—</b> 日</span>
+    </div>
+
+    <p class="hero-note"><strong>甚麼是 TSA？</strong>全港性系統評估（TSA）由香港考試及評核局負責，在學生完成第一學習階段（小三）及第二學習階段（小六）時，評估其中、英文及數學三科的基本能力。2026/27 學年以抽樣形式進行。本頁為家長與同學整理評估日子、各科範疇與時間，以及歷屆試題的練習方法，歡迎輕鬆溫習，不必緊張。</p>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section class="card" id="timetable" aria-labelledby="tt-h">
+    <div class="sec-head">
+      <span class="sec-badge" style="background:var(--yellow)">評估日子</span>
+      <h2 id="tt-h">2027 年評估日子</h2>
+    </div>
+    <p class="sec-desc">資料來源：教育局通告第 74/2026 號（2026 年 5 月 15 日）。實際獲派日期由考評局稍後發信通知學校，請以學校通知為準。</p>
+    <div class="tt-list">
+      <div class="tt-row">
+        <div class="tt-date" style="background:var(--coral)"><span class="d1">5 月 4／5 日</span><span class="d2">星期二／三</span></div>
+        <div class="tt-body">
+          <h3>小三 — 說話及視聽資訊評估（抽樣）</h3>
+          <p>中國語文視聽資訊（CAV）及中國語文、英文說話評估，以抽樣形式於 2027 年 5 月 4 日（星期二）或 5 月 5 日（星期三）其中一日進行。</p>
+          <p class="paper-line"><span>後備日</span><span class="time-pill">5 月 10 日（星期一）</span></p>
+        </div>
+      </div>
+      <div class="tt-row">
+        <div class="tt-date" style="background:var(--yellow)"><span class="d1">5 月 11／12 日</span><span class="d2">星期二／三</span></div>
+        <div class="tt-body">
+          <h3>小六 — 說話及視聽資訊評估（抽樣）</h3>
+          <p>中國語文視聽資訊（CAV）及中國語文、英文說話評估，以抽樣形式於 2027 年 5 月 11 日（星期二）或 5 月 12 日（星期三）其中一日進行。</p>
+          <p class="paper-line"><span>後備日</span><span class="time-pill">5 月 17 日（星期一）</span></p>
+        </div>
+      </div>
+      <div class="tt-row">
+        <div class="tt-date" style="background:var(--blue)"><span class="d1">6 月 14／15 日</span><span class="d2">星期一／二</span></div>
+        <div class="tt-body">
+          <h3>小三 — 筆試（抽樣）</h3>
+          <p>數學及中國語文、英文筆試，以抽樣形式於 2027 年 6 月 14 日（星期一）及 6 月 15 日（星期二）進行。</p>
+          <p class="paper-line"><span>後備日</span><span class="time-pill">6 月 21 日（星期一）</span></p>
+        </div>
+      </div>
+      <div class="tt-row">
+        <div class="tt-date" style="background:var(--green)"><span class="d1">6 月 14／15 日</span><span class="d2">星期一／二</span></div>
+        <div class="tt-body">
+          <h3>小六 — 筆試</h3>
+          <p>數學及中國語文、英文筆試於 2027 年 6 月 14 日（星期一）及 6 月 15 日（星期二）進行。</p>
+          <p class="paper-line"><span>後備日</span><span class="time-pill">6 月 21 日（星期一）</span></p>
+        </div>
+      </div>
+      <div class="tt-row note-row">
+        <div class="tt-date" style="background:var(--white)"><span class="d1">小六</span><span class="d2">單數年舉行</span></div>
+        <div class="tt-body">
+          <h3>小六 TSA 的安排</h3>
+          <p>小六 TSA 自 2015 年起於單數年舉行，2027 年為舉行年份。同學只需按平日上課的心情參與即可。</p>
+        </div>
+      </div>
+    </div>
+    <div class="link-row">
+      <a class="btn" href="https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26074E.pdf" target="_blank" rel="noopener">查看教育局通告第 74/2026 號（PDF）</a>
+      <a class="btn light" href="https://www.edb.gov.hk/sc/curriculum-development/assessment/about-assessment/assessment-for-learning.html" target="_blank" rel="noopener">教育局「促進學習的評估」頁面</a>
+    </div>
+  </section>
+
+  <!-- GRADE SWITCHER -->
+  <div class="grade-wrap">
+    <span class="grade-label">先選年級</span>
+    <div class="grade-switcher" role="tablist" aria-label="年級切換">
+      <button class="grade-btn" role="tab" data-grade="p3" aria-selected="true" id="gtab-p3"><span class="gb-name">小三</span><span class="gb-en">PRIMARY 3</span></button>
+      <button class="grade-btn" role="tab" data-grade="p6" aria-selected="false" id="gtab-p6"><span class="gb-name">小六</span><span class="gb-en">PRIMARY 6</span></button>
+    </div>
+    <p class="grade-hint">選好年級後，再點選下面的科目；每科卡片會同時 highlight 你選的年級一欄，另一欄也可作參考。</p>
+  </div>
+
+  <!-- SUBJECT SWITCHER -->
+  <div class="switcher" role="tablist" aria-label="科目切換">
+    <button class="subj-btn" role="tab" data-subj="chi" aria-selected="true" aria-controls="panel-chi" id="tab-chi"><span class="sb-name">中國語文</span><span class="sb-en">CHINESE</span></button>
+    <button class="subj-btn" role="tab" data-subj="eng" aria-selected="false" aria-controls="panel-eng" id="tab-eng"><span class="sb-name">英國語文</span><span class="sb-en">ENGLISH</span></button>
+    <button class="subj-btn" role="tab" data-subj="math" aria-selected="false" aria-controls="panel-math" id="tab-math"><span class="sb-name">數學</span><span class="sb-en">MATHS</span></button>
+  </div>
+
+  <!-- CHINESE -->
+  <section class="card panel active" id="panel-chi" role="tabpanel" aria-labelledby="tab-chi">
+    <span id="chi" style="position:relative; top:-90px;"></span>
+    <div class="panel-head">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 6 H34 a4 4 0 0 1 4 4 V42 H14 a4 4 0 0 1 -4 -4 Z" fill="#F2A497"/><path d="M10 38 a4 4 0 0 1 4 -4 H38" fill="none"/><path d="M17 15 H31 M17 22 H31" /></g></svg>
+      <h2>中國語文</h2>
+      <span class="panel-tag" style="background:var(--coral-soft)">珊瑚粉 · 閱讀、寫作、聆聽、說話、視聽資訊</span>
+    </div>
+    <p class="sec-desc">中國語文科的評估範疇包括閱讀、寫作、聆聽、說話及視聽資訊（CAV）。說話及視聽資訊以抽樣形式進行。</p>
+
+    <span class="sub-title" style="background:var(--coral)">評估範疇與時間</span>
+    <table class="weights">
+      <thead><tr><th>範疇</th><th class="t">小三</th><th class="t">小六</th></tr></thead>
+      <tbody>
+        <tr><td>閱讀</td><td class="t">25 分鐘</td><td class="t">25 分鐘</td></tr>
+        <tr><td>寫作</td><td class="t">40 分鐘</td><td class="t">40 分鐘</td></tr>
+        <tr><td>聆聽</td><td class="t">約 20 分鐘</td><td class="t">約 20 分鐘</td></tr>
+        <tr><td>說話</td><td class="t">抽樣進行</td><td class="t">抽樣進行</td></tr>
+        <tr><td>視聽資訊（CAV）</td><td class="t">抽樣進行</td><td class="t">抽樣進行</td></tr>
+      </tbody>
+    </table>
+    <div class="grade-cols" style="margin-top:12px;">
+      <div class="grade-box" data-grade-box="p3">
+        <h3 style="background:var(--coral-soft)">小三同學</h3>
+        <p>閱讀 25 分鐘、寫作 40 分鐘、聆聽約 20 分鐘。先熟習題型，作答時慢慢讀清楚題目即可。</p>
+      </div>
+      <div class="grade-box" data-grade-box="p6">
+        <h3 style="background:var(--coral-soft)">小六同學</h3>
+        <p>閱讀 25 分鐘、寫作 40 分鐘、聆聽約 20 分鐘，與小三相同。寫作時記得預留時間檢查。</p>
+      </div>
+    </div>
+
+    <span class="sub-title" style="background:var(--coral)">歷屆試題年份</span>
+    <div class="years" data-years></div>
+    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。點按年份牌可前往教育局「促進學習的評估」頁面，再由此進入考評局的試卷資料。本頁不載錄任何試題題目原文。</p>
+
+    <span class="sub-title" style="background:var(--coral)">練習貼士</span>
+    <ul class="tips">
+      <li><span class="tip-num" style="background:var(--coral)">1</span><span><strong>閱讀：</strong>先看題目，再回到文章找關鍵句，答案大多可以在文中找到線索。</span></li>
+      <li><span class="tip-num" style="background:var(--coral)">2</span><span><strong>寫作：</strong>先想好內容的次序再落筆，寫完後預留時間檢查錯別字。</span></li>
+      <li><span class="tip-num" style="background:var(--coral)">3</span><span><strong>聆聽：</strong>播放前先看題目，聆聽時留意人物與事情的經過。</span></li>
+    </ul>
+  </section>
+
+  <!-- ENGLISH -->
+  <section class="card panel" id="panel-eng" role="tabpanel" aria-labelledby="tab-eng" hidden>
+    <span id="eng" style="position:relative; top:-90px;"></span>
+    <div class="panel-head">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="18" fill="#A8D3E6"/><path d="M6 24 H42 M24 6 C30 12 30 36 24 42 C18 36 18 12 24 6 Z" fill="none"/></g></svg>
+      <h2>英國語文</h2>
+      <span class="panel-tag" style="background:var(--blue-soft)">水色 · Reading and Writing / Listening / Speaking</span>
+    </div>
+    <p class="sec-desc">英國語文科分為 Reading and Writing、Listening 及 Speaking 三部分。Speaking 以抽樣形式進行。</p>
+
+    <span class="sub-title" style="background:var(--blue)">評估範疇與時間</span>
+    <table class="weights">
+      <thead><tr><th>部分</th><th class="t">小三</th><th class="t">小六</th></tr></thead>
+      <tbody>
+        <tr><td>Reading and Writing</td><td class="t">25 分鐘</td><td class="t">50 分鐘</td></tr>
+        <tr><td>Listening</td><td class="t">以評估安排為準</td><td class="t">以評估安排為準</td></tr>
+        <tr><td>Speaking</td><td class="t">抽樣進行</td><td class="t">抽樣進行</td></tr>
+      </tbody>
+    </table>
+    <div class="grade-cols" style="margin-top:12px;">
+      <div class="grade-box" data-grade-box="p3">
+        <h3 style="background:var(--blue-soft)">小三同學 · P3</h3>
+        <p>Reading and Writing 共 25 分鐘，寫作部分約寫 30 字。寫短句時記得句首用大寫，句末加標點。</p>
+      </div>
+      <div class="grade-box" data-grade-box="p6">
+        <h3 style="background:var(--blue-soft)">小六同學 · P6</h3>
+        <p>Reading and Writing 共 50 分鐘，時間較充裕，可以先完成 Reading，再慢慢寫 Writing。</p>
+      </div>
+    </div>
+
+    <span class="sub-title" style="background:var(--blue)">歷屆試題年份</span>
+    <div class="years" data-years></div>
+    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。點按年份牌可前往教育局「促進學習的評估」頁面，再由此進入考評局的試卷資料。本頁不載錄任何試題題目原文。</p>
+
+    <span class="sub-title" style="background:var(--blue)">練習貼士</span>
+    <ul class="tips">
+      <li><span class="tip-num" style="background:var(--blue)">1</span><span><strong>Reading：</strong>先看問題，再讀短文，帶著問題找答案會更清楚。</span></li>
+      <li><span class="tip-num" style="background:var(--blue)">2</span><span><strong>Writing：</strong>按題目要求寫完整句子，完成後檢查大小寫與標點。</span></li>
+      <li><span class="tip-num" style="background:var(--blue)">3</span><span><strong>Listening：</strong>先看圖畫與選項，聽的時候圈出關鍵詞。</span></li>
+    </ul>
+  </section>
+
+  <!-- MATH -->
+  <section class="card panel" id="panel-math" role="tabpanel" aria-labelledby="tab-math" hidden>
+    <span id="math" style="position:relative; top:-90px;"></span>
+    <div class="panel-head">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="4" width="28" height="40" rx="7" fill="#FFFCF6"/><rect x="15" y="9" width="18" height="9" rx="3" fill="#B9DAA5"/><circle cx="18" cy="25" r="2.4" fill="#F2A497"/><circle cx="24" cy="25" r="2.4" fill="#F6D27A"/><circle cx="30" cy="25" r="2.4" fill="#A8D3E6"/><circle cx="18" cy="33" r="2.4" fill="#A8D3E6"/><circle cx="24" cy="33" r="2.4" fill="#B9DAA5"/><circle cx="30" cy="33" r="2.4" fill="#F2A497"/></g></svg>
+      <h2>數學</h2>
+      <span class="panel-tag" style="background:var(--green-soft)">若竹綠 · 設中文版及英文版試卷</span>
+    </div>
+    <p class="sec-desc">數學科設中文版及英文版試卷，內容涵蓋四大範疇，評估同學的基本運算與解題能力。</p>
+
+    <span class="sub-title" style="background:var(--green)">評估範疇與時間</span>
+    <table class="weights">
+      <thead><tr><th>項目</th><th class="t">小三</th><th class="t">小六</th></tr></thead>
+      <tbody>
+        <tr><td>數學評估時間</td><td class="t">40 分鐘</td><td class="t">50 分鐘</td></tr>
+        <tr><td>試卷語言</td><td class="t">中文版／英文版</td><td class="t">中文版／英文版</td></tr>
+      </tbody>
+    </table>
+    <div class="grade-cols" style="margin-top:12px;">
+      <div class="grade-box" data-grade-box="p3">
+        <h3 style="background:var(--green-soft)">小三同學</h3>
+        <p>評估時間 40 分鐘。四大範疇：</p>
+        <div class="strand-list"><span class="strand">數與代數</span><span class="strand">圖形與空間</span><span class="strand">度量</span><span class="strand">數據處理</span></div>
+      </div>
+      <div class="grade-box" data-grade-box="p6">
+        <h3 style="background:var(--green-soft)">小六同學</h3>
+        <p>評估時間 50 分鐘。四大範疇：</p>
+        <div class="strand-list"><span class="strand">數與代數</span><span class="strand">圖形與空間</span><span class="strand">度量</span><span class="strand">數據處理</span></div>
+      </div>
+    </div>
+    <div class="link-row">
+      <a class="btn light" href="https://hkbca.hkeaa.edu.hk/web/Common/res/2026priPaper/P6Math/TSA2026_6ME1.pdf" target="_blank" rel="noopener">官方試卷示例：2026 小六數學（英文版）PDF</a>
+    </div>
+
+    <span class="sub-title" style="background:var(--green)">歷屆試題年份</span>
+    <div class="years" data-years></div>
+    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。點按年份牌可前往教育局「促進學習的評估」頁面，再由此進入考評局的試卷資料。本頁不載錄任何試題題目原文。</p>
+
+    <span class="sub-title" style="background:var(--green)">練習貼士</span>
+    <ul class="tips">
+      <li><span class="tip-num" style="background:var(--green)">1</span><span>做應用題時，先圈出題目中的數字，以及問題到底問甚麼。</span></li>
+      <li><span class="tip-num" style="background:var(--green)">2</span><span>列式計算要寫單位，例如厘米、公斤或元，答案會更完整。</span></li>
+      <li><span class="tip-num" style="background:var(--green)">3</span><span>完成後用估算檢查答案是否合理，例如先估計大約是多少，再對照自己的答案。</span></li>
+    </ul>
+  </section>
+
+  <!-- PAST PAPER GUIDE -->
+  <section class="card" id="pastpaper" aria-labelledby="pp-h">
+    <div class="sec-head">
+      <span class="sec-badge" style="background:var(--blue)">睇多啲</span>
+      <h2 id="pp-h">Past Paper 睇多啲 — TSA 歷屆試卷導覽</h2>
+    </div>
+    <p class="sec-desc">考評局在基本能力評估（BCA）網站免費公開 2004 至 2026 年 TSA 試卷連評卷參考，這是小學階段唯一官方公開的歷屆試卷全集。家長可先看清一份完整 Past Paper 包括甚麼，再按年級下載練習。</p>
+
+    <span class="sub-title" style="background:var(--yellow)">一份完整 Past Paper 包括甚麼</span>
+    <div class="comp-grid">
+      <div class="comp-box">
+        <h3 style="background:var(--coral-soft)">中國語文</h3>
+        <ul>
+          <li>閱讀分卷</li>
+          <li>寫作分卷</li>
+          <li>聆聽分卷（附錄音及聆聽稿）</li>
+          <li>說話分卷</li>
+          <li>視聽資訊（CAV）分卷</li>
+        </ul>
+        <p>每年設有多套平行卷，以不同卷號區分，同學任選一套練習即可。</p>
+      </div>
+      <div class="comp-box">
+        <h3 style="background:var(--blue-soft)">英國語文</h3>
+        <ul>
+          <li>Reading and Writing</li>
+          <li>Listening（附錄音及聆聽稿）</li>
+          <li>Speaking</li>
+        </ul>
+        <p>練習 Listening 時，記得連同官方錄音一併播放，並在訂正時對照聆聽稿。</p>
+      </div>
+      <div class="comp-box">
+        <h3 style="background:var(--green-soft)">數學</h3>
+        <ul>
+          <li>設中文版及英文版試卷</li>
+          <li>每年多套平行卷</li>
+        </ul>
+        <p>例如 2026 年小六英文版其中一卷編號 6ME1，共 39 題，評估時間 50 分鐘。</p>
+        <div class="link-row">
+          <a class="btn light" href="https://hkbca.hkeaa.edu.hk/web/Common/res/2026priPaper/P6Math/TSA2026_6ME1.pdf" target="_blank" rel="noopener">打開 6ME1 試卷（PDF）</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <strong>年份小提醒：</strong>2020 至 2022 年 TSA 取消，公開的是備用／善用材料；2024 及 2026 年小六為學校自願參與，並非全港性評估，該等年份的數字不可當作全港數據。作練習之用時，任選年份皆可，最重要是題型與年級相符。
+    </div>
+
+    <span class="sub-title" style="background:var(--yellow)">建議操卷次序</span>
+    <ol class="order-steps">
+      <li><span class="tip-num" style="background:var(--yellow)">1</span><span><strong>先做最近三年：</strong>先以 2024 至 2026 年的試卷作計時模擬，熟習最新的題型與時間分配。</span></li>
+      <li><span class="tip-num" style="background:var(--yellow)">2</span><span><strong>再按範疇回做舊卷：</strong>訂正後按錯題範疇，回到較早年份找同一範疇的卷來集中練習，例如數學的「度量」或語文科的「聆聽」。</span></li>
+    </ol>
+    <div class="link-row">
+      <a class="btn light" href="https://www.edb.gov.hk/sc/curriculum-development/assessment/about-assessment/assessment-for-learning.html" target="_blank" rel="noopener">教育局「促進學習的評估」頁面</a>
+    </div>
+  </section>
+
+  <!-- SSPA / 呈分試 -->
+  <section class="card" id="sspa" aria-labelledby="sspa-h">
+    <span style="position:relative; top:-90px;"></span>
+    <div class="sec-head">
+      <span class="sec-badge" style="background:var(--yellow)">升中派位</span>
+      <h2 id="sspa-h">呈分試專區</h2>
+    </div>
+    <div class="alert-box" style="margin-top:0;">
+      <strong>最重要的一點：呈分試沒有全港統一試卷，亦沒有官方 Past Paper。</strong>呈分試是各校的校內成績評估，由學校自行出卷、改卷，再把成績呈交教育局作中學學位分配（升中派位）之用。因此，網上所謂「呈分試真題」多為出版社模擬卷或個別學校舊卷，選用時要留意來源。
+    </div>
+
+    <span class="sub-title" style="background:var(--yellow)">三次呈分</span>
+    <table class="weights">
+      <thead><tr><th>呈分</th><th>時期</th><th class="t">說明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>呈一</strong></td><td>小五下學期</td><td class="t">第一次呈交</td></tr>
+        <tr><td><strong>呈二</strong></td><td>小六上學期</td><td class="t">第二次呈交</td></tr>
+        <tr><td><strong>呈三</strong></td><td>小六下學期</td><td class="t">第三次呈交</td></tr>
+      </tbody>
+    </table>
+    <p class="years-note">三次校內成績經教育局以「中一入學前香港學科測驗」的抽樣成績調整後，換算為派位組別。實際考試日期由各校校曆決定，請以學校通告為準。</p>
+
+    <span class="sub-title" style="background:var(--yellow)">科目比重（總分 38）</span>
+    <div class="grade-cols">
+      <div class="grade-box">
+        <h3 style="background:var(--yellow-soft)">現屆小六 · 舊制 999632</h3>
+        <p>2026/27 學年現屆小六沿用舊制，總分 38：</p>
+        <ul>
+          <li>中文 9</li>
+          <li>英文 9</li>
+          <li>數學 9</li>
+          <li>常識 6</li>
+          <li>視覺藝術 3</li>
+          <li>音樂 2</li>
+        </ul>
+      </div>
+      <div class="grade-box">
+        <h3 style="background:var(--yellow)">新制 88844222</h3>
+        <p>2026/27 學年小五下學期起採用新制，總分 38：</p>
+        <ul>
+          <li>中文 8</li>
+          <li>英文 8</li>
+          <li>數學 8</li>
+          <li>人文科 4</li>
+          <li>科學科 4</li>
+          <li>體育 2</li>
+          <li>視覺藝術 2</li>
+          <li>音樂 2</li>
+        </ul>
+        <p>常識科由科學科與人文科取代，體育科首次計分。</p>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <strong>關於中一入學前香港學科測驗（Pre-S1 HKAT）：</strong>教育局從不公開其試卷、樣本題或評卷參考，沒有官方 Past Paper 可供下載。其用途是調整各校校內成績的可比性，學生毋須亦無法操練其試卷，家長不必四處尋找。
+    </div>
+
+    <span class="sub-title" style="background:var(--yellow)">呈分試備戰清單</span>
+    <p class="progress-line">已完成 <b id="sspaCount">0</b> ／ 5 項</p>
+    <div class="check-list" id="sspaList">
+      <label class="check-item"><input type="checkbox"><span class="check-text">向學校索取校內評估範圍與時間表</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">以 TSA 歷屆試卷作計時操練的標準卷</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">選用按最新課程編寫的出版社呈分試模擬卷，並核對出版年份與適用比重制</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">每次校內評估後按範疇記錄錯題</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">呈一前完成至少兩輪計時模擬</span></label>
+    </div>
+    <button class="check-reset" id="sspaReset" type="button">重置清單</button>
+
+    <p class="source-note">本區資料來源：教育局中學學位分配辦法，以及 2024 年 10 月 16 日教育局公佈的科目比重優化安排。</p>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="card" id="checklist" aria-labelledby="cl-h">
+    <div class="sec-head">
+      <span class="sec-badge" style="background:var(--yellow)">每次練習</span>
+      <h2 id="cl-h">操卷清單</h2>
+    </div>
+    <p class="sec-desc">每完成一份歷屆試卷，與小朋友一起逐項核對以下六步。勾選只在本次瀏覽期間有效，重新整理頁面後會重置。</p>
+    <p class="progress-line">已完成 <b id="clCount">0</b> ／ 6 項</p>
+    <div class="check-list" id="checkList">
+      <label class="check-item"><input type="checkbox"><span class="check-text">選一份與年級相符的歷屆試卷</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">按正式評估時間計時（例如小六數學 50 分鐘）</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">安靜地一次做完，中途不查答案</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">對照評卷參考訂正，用紅筆圈出錯處</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">把錯題按範疇分類（數與代數／圖形與空間／度量／數據處理，語文科按閱讀／寫作／聆聽）</span></label>
+      <label class="check-item"><input type="checkbox"><span class="check-text">一星期後重做錯題</span></label>
+    </div>
+    <button class="check-reset" id="clReset" type="button">重置清單</button>
+    <div class="link-row">
+      <a class="btn light" href="https://www.edb.gov.hk/sc/curriculum-development/assessment/about-assessment/assessment-for-learning.html" target="_blank" rel="noopener">教育局「促進學習的評估」頁面</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-card">
+      <p><strong>資料來源：</strong>評估日期：教育局通告第 74/2026 號；評估架構與歷屆試題：香港考試及評核局（HKEAA）基本能力評估；呈分試：教育局中學學位分配辦法及 2024 年 10 月 16 日公佈的科目比重優化安排。</p>
+      <p>TSA 為低風險評估，旨在促進學習，幫助學校與家長了解同學的基本能力，不宜過度操練。實際評估安排以學校通知為準。</p>
+      <p>本頁只整理評估安排與練習方法，不載錄任何歷屆試題題目原文。</p>
+    </div>
+    <p style="margin-top:14px;">小學中英數 TSA 歷屆試題溫習頁 · 小三及小六</p>
+  </footer>
+</main>
+
+<script>
+// Countdown to written assessment Day 1: 2027-06-14
+(function(){
+  var target = new Date('2027-06-14T00:00:00+08:00');
+  var el = document.getElementById('cdDays');
+  function update(){
+    var now = new Date();
+    var startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var startOfTarget = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    var diff = Math.round((startOfTarget - startOfToday) / 86400000);
+    if (diff > 0) el.textContent = diff;
+    else if (diff === 0) el.textContent = '0（今日舉行）';
+    else el.textContent = '0（已舉行）';
+  }
+  update();
+})();
+
+// Build year chips 2004-2026 linking to EDB Assessment for Learning page
+(function(){
+  var url = 'https://www.edb.gov.hk/sc/curriculum-development/assessment/about-assessment/assessment-for-learning.html';
+  var containers = document.querySelectorAll('[data-years]');
+  containers.forEach(function(box){
+    for (var y = 2004; y <= 2026; y++){
+      var a = document.createElement('a');
+      a.className = 'year-chip';
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = y;
+      a.setAttribute('aria-label', y + ' 年 TSA 試卷資料（教育局「促進學習的評估」頁面）');
+      box.appendChild(a);
+    }
+  });
+})();
+
+// Grade switcher: highlight the chosen grade boxes in every panel
+(function(){
+  var btns = document.querySelectorAll('.grade-btn');
+  function setGrade(g){
+    btns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-grade') === g ? 'true' : 'false'); });
+    document.querySelectorAll('[data-grade-box]').forEach(function(box){
+      box.classList.toggle('is-selected', box.getAttribute('data-grade-box') === g);
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ setGrade(b.getAttribute('data-grade')); });
+  });
+  setGrade('p3');
+})();
+
+// Subject switcher
+(function(){
+  var btns = document.querySelectorAll('.subj-btn');
+  var panels = { chi: document.getElementById('panel-chi'), eng: document.getElementById('panel-eng'), math: document.getElementById('panel-math') };
+  function show(key){
+    btns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-subj') === key ? 'true' : 'false'); });
+    Object.keys(panels).forEach(function(k){
+      var p = panels[k];
+      if (k === key){ p.hidden = false; p.classList.remove('active'); void p.offsetWidth; p.classList.add('active'); }
+      else { p.hidden = true; p.classList.remove('active'); }
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-subj')); });
+  });
+  var map = { '#chi':'chi', '#eng':'eng', '#math':'math' };
+  document.querySelectorAll('.nav-link').forEach(function(link){
+    var h = link.getAttribute('href');
+    if (map[h]) link.addEventListener('click', function(){ show(map[h]); });
+  });
+  if (map[location.hash]) show(map[location.hash]);
+})();
+
+// Checklists (in-memory only)
+(function(){
+  function setup(listId, countId, resetId){
+    var list = document.getElementById(listId);
+    if (!list) return;
+    var boxes = list.querySelectorAll('input[type="checkbox"]');
+    var count = document.getElementById(countId);
+    function refresh(){
+      var n = 0;
+      boxes.forEach(function(b){
+        b.closest('.check-item').classList.toggle('done', b.checked);
+        if (b.checked) n++;
+      });
+      if (count) count.textContent = n;
+    }
+    boxes.forEach(function(b){ b.addEventListener('change', refresh); });
+    var reset = document.getElementById(resetId);
+    if (reset) reset.addEventListener('click', function(){
+      boxes.forEach(function(b){ b.checked = false; });
+      refresh();
+    });
+    refresh();
+  }
+  setup('checkList', 'clCount', 'clReset');
+  setup('sspaList', 'sspaCount', 'sspaReset');
+})();
+</script>
+</body>
+</html>
