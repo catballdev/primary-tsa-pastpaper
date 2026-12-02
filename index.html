@@ -6,6 +6,14 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>小學中英數 TSA 歷屆試題</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#FFFCF6" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="TSA 試題" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -732,6 +740,10 @@ footer p{margin:4px 0;}
     </div>
     <p style="margin-top:14px;">小學中英數 TSA 歷屆試題溫習頁 · 小三及小六</p>
   </footer>
+  <section class="card" id="install" aria-labelledby="install-h">
+    <h2 id="install-h"><span class="h2-ico">📱</span>加到 iPhone 主畫面（App 模式）</h2>
+    <p>用 iPhone 的 <strong>Safari</strong> 開啟本頁，點下方中間的「分享」掣，選「加入主畫面」，之後就可以好似 App 咁一㩒即開，全螢幕使用，頁面本身仲支援離線開啟（試卷 PDF 仍需上網下載）。</p>
+  </section>
 </main>
 
 <script>
@@ -867,6 +879,21 @@ footer p{margin:4px 0;}
   }
   setup('checkList', 'clCount', 'clReset');
   setup('sspaList', 'sspaCount', 'sspaReset');
+})();
+
+// PWA: register the service worker (offline page shell)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+// Hide the install hint when already running as an installed app
+(function(){
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) {
+    var el = document.getElementById('install');
+    if (el) el.style.display = 'none';
+  }
 })();
 </script>
 </body>
