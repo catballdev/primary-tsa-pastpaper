@@ -448,7 +448,7 @@ footer p{margin:4px 0;}
 
     <span class="sub-title" style="background:var(--coral)">歷屆試題年份</span>
     <div class="years" data-years></div>
-    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。點按年份牌可前往考評局「試題及評卷參考」總索引，再按年份與年級下載；2026 及 2025 年真試卷亦可直接用本頁「真試卷下載」區的 PDF 連結。本頁不載錄任何試題題目原文。</p>
+    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。年份牌會跟上方所選年級（小三／小六）切換：標明「PDF」的年份可直接開啟該科一份真試卷，其餘年份標明「索引」，連去考評局該年的官方試卷索引頁；2026 及 2025 年全套分卷亦可直接用本頁「試卷下載」區的 PDF 連結。本頁不載錄任何試題題目原文。</p>
 
     <span class="sub-title" style="background:var(--coral)">練習貼士</span>
     <ul class="tips">
@@ -490,7 +490,7 @@ footer p{margin:4px 0;}
 
     <span class="sub-title" style="background:var(--blue)">歷屆試題年份</span>
     <div class="years" data-years></div>
-    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。點按年份牌可前往考評局「試題及評卷參考」總索引，再按年份與年級下載；2026 及 2025 年真試卷亦可直接用本頁「真試卷下載」區的 PDF 連結。本頁不載錄任何試題題目原文。</p>
+    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。年份牌會跟上方所選年級（小三／小六）切換：標明「PDF」的年份可直接開啟該科一份真試卷，其餘年份標明「索引」，連去考評局該年的官方試卷索引頁；2026 及 2025 年全套分卷亦可直接用本頁「試卷下載」區的 PDF 連結。本頁不載錄任何試題題目原文。</p>
 
     <span class="sub-title" style="background:var(--blue)">練習貼士</span>
     <ul class="tips">
@@ -536,7 +536,7 @@ footer p{margin:4px 0;}
 
     <span class="sub-title" style="background:var(--green)">歷屆試題年份</span>
     <div class="years" data-years></div>
-    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。點按年份牌可前往考評局「試題及評卷參考」總索引，再按年份與年級下載；2026 及 2025 年真試卷亦可直接用本頁「真試卷下載」區的 PDF 連結。本頁不載錄任何試題題目原文。</p>
+    <p class="years-note">考評局在基本能力評估（BCA）網站免費公開歷年 TSA 試卷及評卷參考，家長可按年級與科目下載練習。2020 至 2022 年因評估取消，公開的是備用／善用材料。年份牌會跟上方所選年級（小三／小六）切換：標明「PDF」的年份可直接開啟該科一份真試卷，其餘年份標明「索引」，連去考評局該年的官方試卷索引頁；2026 及 2025 年全套分卷亦可直接用本頁「試卷下載」區的 PDF 連結。本頁不載錄任何試題題目原文。</p>
 
     <span class="sub-title" style="background:var(--green)">練習貼士</span>
     <ul class="tips">
@@ -751,22 +751,57 @@ footer p{margin:4px 0;}
   update();
 })();
 
-// Build year chips 2004-2026 linking to HKEAA BCA master index of TSA papers
+// Build year chips 2004-2026: direct HKEAA PDF where one exists for the selected grade, otherwise that year's official index page.
+// Availability matrix verified 2026-12-02 against hkbca.hkeaa.edu.hk (HEAD checks + sample downloads):
+// both grades all subjects: 2013, 2014, 2015, 2018, 2019, 2024, 2025, 2026; P6 only: 2016, 2017;
+// 2023: Chinese & English only (Maths -> index); all other years: index page only.
 (function(){
-  var url = 'https://hkbca.hkeaa.edu.hk/web/TSA/en/PriPaperSchema.html';
-  var containers = document.querySelectorAll('[data-years]');
-  containers.forEach(function(box){
-    for (var y = 2004; y <= 2026; y++){
-      var a = document.createElement('a');
-      a.className = 'year-chip';
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = y;
-      a.setAttribute('aria-label', y + ' 年 TSA 試卷及評卷參考（考評局總索引）');
-      box.appendChild(a);
+  var RES = 'https://hkbca.hkeaa.edu.hk/web/Common/res';
+  var IDX = 'https://hkbca.hkeaa.edu.hk/web/TSA/en';
+  var BOTH = {2013:1, 2014:1, 2015:1, 2018:1, 2019:1, 2024:1, 2025:1, 2026:1};
+  var P6ONLY = {2016:1, 2017:1};
+  var SUBJ = {
+    chi:  { folder: 'Chi',  code: 'CR1',  name: '中文閱讀分卷一' },
+    eng:  { folder: 'Eng',  code: 'ERW1', name: '英文 Reading and Writing 分卷一' },
+    math: { folder: 'Math', code: 'MC1',  name: '數學中文版分卷一' }
+  };
+  var grade = 'p3';
+  function subjectOf(box){
+    var p = box.closest('[id^="panel-"]');
+    if (p) return p.id.replace('panel-', '');
+    var s = box.closest('section');
+    return s ? s.id : 'chi';
+  }
+  function chipURL(y, subj, g){
+    var gn = (g === 'p6') ? '6' : '3';
+    var direct = BOTH[y] || (P6ONLY[y] && g === 'p6') || (y === 2023 && subj !== 'math');
+    if (direct){
+      var f = 'P' + gn + SUBJ[subj].folder;
+      return { url: RES + '/' + y + 'priPaper/' + f + '/TSA' + y + '_' + gn + SUBJ[subj].code + '.pdf', pdf: true };
     }
+    return { url: IDX + '/' + y + 'priPaper/' + (g === 'p6' ? 'PriIndex' : 'P3Index') + '.html', pdf: false };
+  }
+  function build(){
+    document.querySelectorAll('[data-years]').forEach(function(box){
+      var subj = subjectOf(box);
+      box.innerHTML = '';
+      for (var y = 2004; y <= 2026; y++){
+        var r = chipURL(y, subj, grade);
+        var a = document.createElement('a');
+        a.className = 'year-chip';
+        a.href = r.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = y + (r.pdf ? ' PDF' : ' 索引');
+        a.setAttribute('aria-label', y + ' 年' + (grade === 'p6' ? '小六' : '小三') + (r.pdf ? SUBJ[subj].name + '試卷 PDF' : ' TSA 試卷官方索引頁'));
+        box.appendChild(a);
+      }
+    });
+  }
+  document.querySelectorAll('.grade-btn').forEach(function(b){
+    b.addEventListener('click', function(){ grade = b.getAttribute('data-grade'); build(); });
   });
+  build();
 })();
 
 // Grade switcher: highlight the chosen grade boxes in every panel
