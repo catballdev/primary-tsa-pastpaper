@@ -822,7 +822,9 @@ footer p{margin:4px 0;}
   function setGrade(g){
     btns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-grade') === g ? 'true' : 'false'); });
     document.querySelectorAll('[data-grade-box]').forEach(function(box){
-      box.classList.toggle('is-selected', box.getAttribute('data-grade-box') === g);
+      var match = box.getAttribute('data-grade-box') === g;
+      box.classList.toggle('is-selected', match);
+      box.style.display = match ? '' : 'none';
     });
   }
   btns.forEach(function(b){
